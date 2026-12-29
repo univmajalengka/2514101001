@@ -2,13 +2,7 @@
 
 Aplikasi web sederhana (HTML, CSS, JavaScript, PHP, MariaDB) untuk mengelola paket wisata dan pemesanannya.
 
-## Menjalankan (XAMPP)
-
-1. Salin folder ini ke `C:\xampp\htdocs\funtrip`.
-2. Nyalakan **Apache** dan **MySQL (MariaDB)** di XAMPP Control Panel.
-3. Buka phpMyAdmin, tab **Import**, pilih `schema.sql`, klik **Go**.
-4. Kalau user/password MariaDB bukan `root` tanpa password, ubah di `includes/config.php`.
-5. Buka `http://localhost/funtrip/`.
+| WEBSITE : https://funtrip.site.je/ | 
 
 ## Halaman
 
