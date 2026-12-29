@@ -1,0 +1,61 @@
+DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR
+TUGAS PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB #3
+
+Nama Mahasiswa : birilian labiq
+NPM            : 2514101001
+Mata Kuliah    : Pengembangan Aplikasi Berbasis Web
+Semester       : 3
+
+1. ERROR SYNTAX (VARIABLE DEFINITION)
+File           : prosespendaftaran2.php
+Baris (Est)    : 11
+Kode Awal      : sekolah = $_POST['sekolah_asal'];
+Pesan Error    : Parse error: syntax error, unexpected '=' (atau Undefined constant 'sekolah')
+Jenis Error    : Syntax Error
+Penyebab       : Variabel didefinisikan tanpa menggunakan tanda dollar ($) di depannya.
+Perbaikan      : Menambahkan tanda dollar sebelum nama variabel.
+Kode Baru      : $sekolah = $_POST['sekolah_asal'];
+
+
+2. ERROR LOGIC (PERCABANGAN IFELSE & REDIRECT URL)
+File           : prosespendaftaran2.php
+Baris (Est)    : 17  27
+Kode Awal      : if($query) { } else { } header('Location: index.php?status=sukses'); header('Location: index.php?status=gagal'); } else { } die("Akses dilarang...");
+Pesan Error    : Proses redirect selalu mengarah ke status=gagal dan menampilkan pesan "Akses dilarang..." meskipun data berhasil disimpan.
+Jenis Error    : Logic Error
+Penyebab       : Blok kurung kurawal if($query) dan else dibiarkan kosong, sehingga perintah header('Location: ...') dan die() berada di luar blok kondisi dan selalu dieksekusi berurutan (serta typo 'indek.ph' pada komentar).
+Perbaikan      : Memasukkan masingmasing perintah header('Location: ...') ke dalam blok if($query) dan else, serta memindahkan die("Akses dilarang..."); ke dalam blok else terluar.
+Kode Baru      : if ($query) { header('Location: index.php?status=sukses'); } else { header('Location: index.php?status=gagal'); }
+
+
+3. ERROR SYNTAX (HTML DOCTYPE & STRUKTUR TAG)
+File           : formdaftar.php
+Baris (Est)    : 1  45
+Kode Awal      : <DOCTYPE > ... <body> <title>...</title> ... </form> </fieldset>
+Pesan Error    : Tidak memunculkan Fatal Error PHP, tetapi struktur HTML tidak valid (quirks mode) dan tag penutup saling tumpang tindih.
+Jenis Error    : Syntax Error (HTML)
+Penyebab       : Deklarasi DOCTYPE tidak lengkap, tag <title> diletakkan di dalam <body> (seharusnya di <head>), dan urutan penutup </form> mendahului </fieldset>.
+Perbaikan      : Mengubah deklarasi menjadi <!DOCTYPE html>, memindahkan <title> ke dalam <head>, dan menutup </fieldset> terlebih dahulu sebelum </form>.
+Kode Baru      : <!DOCTYPE html> ... <head><title>...</title></head> ... </fieldset> </form>
+
+
+4. ERROR SYNTAX & LOGIC (KONEKSI DATABASE)
+File           : koneksi.php
+Baris (Est)    : 1  12
+Kode Awal      : ?> <?php ... $password = "12345"; ... if(!$db){ } die("Gagal terhubung dengan database: ". mysqli_connect_error());
+Pesan Error    : Muncul teks "?>" di layar, Warning: mysqli_connect(): Access denied for user 'root'@'localhost', dan pesan gagal terhubung selalu muncul.
+Jenis Error    : Syntax Error & Logic Error
+Penyebab       : Diawali tag penutup ?> sebelum <?php, password diisi "12345" (default XAMPP kosong), dan fungsi die() berada di luar blok kurung kurawal if(!$db).
+Perbaikan      : Menghapus ?> di baris pertama, mengosongkan $password = "";, dan memindahkan perintah die() ke dalam blok if(!$db) { ... }.
+Kode Baru      : <?php ... $password = ""; ... if (!$db) { die("Gagal terhubung dengan database: " . mysqli_connect_error()); }
+
+
+5. ERROR SYNTAX (SQL CREATE TABLE)
+File           : calon_siswa.sql (phpMyAdmin)
+Baris (Est)    : 1  12
+Kode Awal      : CREATE TABLE calon siswa ( id INT (11) NOT NULL AUTO INCREMENT, `nama VARCHAR (64) NOT NULL, ... `sekolah asal` VARCHAR(64) NOT NULL, ... ) COLLATE='latinl swedish_ci' ENGINE InnoDB AUTO INCREMENT = 13 ;
+Pesan Error    : #1064  You have an error in your SQL syntax; check the manual that corresponds to your MariaDB/MySQL server version for the right syntax to use near 'siswa...'
+Jenis Error    : Syntax Error (SQL)
+Penyebab       : Nama tabel 'calon siswa' dan kolom 'sekolah asal' memakai spasi, keyword 'AUTO INCREMENT' terpisah spasi, kurang backtick penutup pada `nama`, typo 'latinl swedish_ci' (huruf L), dan kurang tanda '=' pada 'ENGINE InnoDB'.
+Perbaikan      : Mengganti spasi menjadi underscore (_), melengkapi backtick pada `nama`, mengubah collation menjadi 'latin1_swedish_ci', dan menambahkan '=' pada ENGINE=InnoDB.
+Kode Baru      : CREATE TABLE `calon_siswa` ( `id` INT(11) NOT NULL AUTO_INCREMENT, `nama` VARCHAR(64) NOT NULL, ... `sekolah_asal` VARCHAR(64) NOT NULL, PRIMARY KEY (`id`) ) COLLATE='latin1_swedish_ci' ENGINE=InnoDB AUTO_INCREMENT=13;
